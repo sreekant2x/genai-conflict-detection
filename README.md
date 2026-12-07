@@ -10,9 +10,9 @@ Two prompting strategies are run on all three pairs with the same abstract text.
 
 | Pair | Paper A | Paper B | Gold conflict type |
 |---|---|---|---|
-|pair1 | Kaplan et al. 2020, *Scaling Laws for Neural Language Models* (arXiv:2001.08361) | Hoffmann et al. 2022, *Training Compute-Optimal Large Language Models* (arXiv:2203.15556) | methodological_disagreement |
-|pair2 | He et al. 2017, *Neural Collaborative Filtering* (arXiv:1708.05031) | Rendle et al. 2020, *NCF vs. Matrix Factorization Revisited* (arXiv:2005.09683) | methodological_disagreement |
-|pair3 | Kadra et al. 2021, *Well-tuned Simple Nets Excel on Tabular Datasets* (arXiv:2106.11189) | Grinsztajn et al. 2022, *Why do tree-based models still outperform deep learning on tabular data?* (arXiv:2207.08815) | definition_scope_mismatch |
+|saha-pair1 | Kaplan et al. 2020, *Scaling Laws for Neural Language Models* (arXiv:2001.08361) | Hoffmann et al. 2022, *Training Compute-Optimal Large Language Models* (arXiv:2203.15556) | methodological_disagreement |
+|saha-pair2 | He et al. 2017, *Neural Collaborative Filtering* (arXiv:1708.05031) | Rendle et al. 2020, *NCF vs. Matrix Factorization Revisited* (arXiv:2005.09683) | methodological_disagreement |
+|saha-pair3 | Kadra et al. 2021, *Well-tuned Simple Nets Excel on Tabular Datasets* (arXiv:2106.11189) | Grinsztajn et al. 2022, *Why do tree-based models still outperform deep learning on tabular data?* (arXiv:2207.08815) | definition_scope_mismatch |
 
 All six papers are open access on arXiv. Full bibliographic details and evidence are in `gold_labels/`.
 
