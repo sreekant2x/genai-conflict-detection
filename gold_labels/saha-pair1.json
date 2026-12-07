@@ -1,21 +1,21 @@
 {
   "pair_id": "saha-pair1",
-  "domain": "computer science (machine learning / language models)",
+  "domain": "computer science",
   "paper_a": {
     "title": "Scaling Laws for Neural Language Models",
     "authors": "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei",
     "year": 2020,
-    "doi_or_url": "https://doi.org/10.48550/arXiv.2001.08361"
+    "doi_or_url": "https://arxiv.org/abs/2001.08361"
   },
   "paper_b": {
     "title": "Training Compute-Optimal Large Language Models",
-    "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, et al. (22 authors)",
+    "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Jack W. Rae, Oriol Vinyals, Laurent Sifre",
     "year": 2022,
-    "doi_or_url": "https://doi.org/10.48550/arXiv.2203.15556"
+    "doi_or_url": "https://arxiv.org/abs/2203.15556"
   },
-  "conflicting_claim": "How a fixed training-compute budget should be split between model size and training data: Kaplan et al. say model size should grow much faster than data (N_opt ∝ C^0.73, D_opt ∝ C^0.27), Hoffmann et al. say both should grow in equal proportion (N_opt ∝ C^0.50, D_opt ∝ C^0.50).",
-  "conflict_type": "effect_size_disagreement",
-  "evidence_a": "Section 6.1, Eq. (6.1): N(C_min) ∝ C_min^0.73; Appendix B, Table 6: N_opt exponent p_N = 0.73, D_opt exponent p_D = 0.27. Section 6.1 concludes 'we should predominantly increase the model size N' with negligible growth in serial steps. Section 2.1 / 1.3: N counts non-embedding parameters only; most runs are small models trained with one fixed learning-rate schedule.",
-  "evidence_b": "Section 3, Table 2: all three estimation approaches give a ≈ 0.46–0.50 for parameters and b ≈ 0.50–0.54 for tokens, with Kaplan et al. listed at 0.73/0.27; Appendix C, Table A2 repeats a = 0.50 on C4. Section 2 (Related work, 'Our work differs from Kaplan et al.'): Kaplan used a fixed number of training tokens and a fixed cosine learning-rate schedule (to 130B tokens) for all models, so intermediate losses overestimate the loss of shorter runs, and most Kaplan runs were <100M parameters versus >500M here. Appendix B, Figure A1: a cosine cycle >25% longer than the run clearly hurts the final loss. Appendix D.4, Figure A4: at 1e21 FLOPs a 2.80B model (Chinchilla rule) beats the 4.74B model Kaplan's law recommends.",
-  "explanation": "Both papers agree that loss follows power laws and that both model size and data should grow with compute, so the disagreement is about magnitude: the exponent for optimal model size is 0.73 in Kaplan and about 0.5 in Hoffmann, which leads to very different recommended model sizes at large budgets (Hoffmann's 70B Chinchilla versus the 280B Gopher trained with the same compute). Hoffmann attributes the gap to Kaplan's methods: one learning-rate schedule not matched to each run's length (which penalises small models trained on fewer tokens), a range of mostly small models where the compute frontier is curved, and counting only non-embedding parameters. It is not a pure contradiction; the cause is methodological, and the effect is a different size of the same allocation rule."
+  "conflicting_claim": "For a fixed training-compute budget, model size (N) should grow much faster than training data size (D), rather than both growing at roughly the same rate.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 6.1, Eq. 6.1 (pp.15-16): N(C_min) ∝ C_min^0.73; companion fit gives D_opt ∝ C^0.27 (also summarized in the Appendix exponent table). Fig. 14 caption: optimal model size rises ~5x per 10x increase in compute, while data processed grows only ~2x.",
+  "evidence_b": "Section 3.4 and Table 2: three independent fitting approaches (training-curve minima, IsoFLOP profiles, parametric loss) all give N_opt ∝ C^~0.49-0.50 and D_opt ∝ C^~0.50-0.54 — parameters and tokens should scale in approximately equal proportion. Table 2 lists Kaplan et al.'s 0.73/0.27 exponents side-by-side for direct contrast. Section 2 (Related Work, 'Modelling the scaling behavior'): the paper attributes the discrepancy to Kaplan et al. using a fixed number of training tokens and a learning-rate schedule not matched to each model's run length, which it argues biased Kaplan's fitted exponent toward favoring larger models.",
+  "explanation": "Both papers fit power laws for compute-optimal allocation between model size and data, but reach opposite practical recommendations. Hoffmann et al. explicitly diagnose the disagreement as a methodological artifact in Kaplan et al.'s setup (unmatched LR schedule / fixed token count across differently-sized runs), not an outright contradiction with no known cause. They support their claim empirically by training Chinchilla (70B params, 1.4T tokens), which outperforms the larger, data-starved Gopher (280B params, 300B tokens) trained on the same compute budget (Table 1/Table 4)."
 }

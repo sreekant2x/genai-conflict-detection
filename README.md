@@ -10,8 +10,8 @@ Two prompting strategies are run on all three pairs with the same abstract text.
 
 | Pair | Paper A | Paper B | Gold conflict type |
 |---|---|---|---|
-| saha-pair1 | Kaplan et al. 2020, *Scaling Laws for Neural Language Models* (arXiv:2001.08361) | Hoffmann et al. 2022, *Training Compute-Optimal Large Language Models* (arXiv:2203.15556) | effect_size_disagreement |
-| saha-pair2 | He et al. 2017, *Neural Collaborative Filtering* (arXiv:1708.05031) | Rendle et al. 2020, *NCF vs. Matrix Factorization Revisited* (arXiv:2005.09683) | contradictory_results |
+| saha-pair1 | Kaplan et al. 2020, *Scaling Laws for Neural Language Models* (arXiv:2001.08361) | Hoffmann et al. 2022, *Training Compute-Optimal Large Language Models* (arXiv:2203.15556) | methodological_disagreement |
+| saha-pair2 | He et al. 2017, *Neural Collaborative Filtering* (arXiv:1708.05031) | Rendle et al. 2020, *NCF vs. Matrix Factorization Revisited* (arXiv:2005.09683) | methodological_disagreement |
 | saha-pair3 | Kadra et al. 2021, *Well-tuned Simple Nets Excel on Tabular Datasets* (arXiv:2106.11189) | Grinsztajn et al. 2022, *Why do tree-based models still outperform deep learning on tabular data?* (arXiv:2207.08815) | definition_scope_mismatch |
 
 All six papers are open access on arXiv. Full bibliographic details and evidence are in `gold_labels/`.
@@ -70,11 +70,16 @@ gives independent outputs with the same code.
 
 ## Results (abstracts only)
 
+Scored against the revised gold labels (7 Dec 2026). The table is produced by `python evaluate.py` into `evaluation/results.md`.
+
 | Pair | Strategy | Gold type | Model type | Type ok | Claim ok | Expl. (1-5) |
 |---|---|---|---|---|---|---|
-| saha-pair1 | zero_shot | effect_size_disagreement | contradictory_results | no | yes | 3 |
-| saha-pair2 | zero_shot | contradictory_results | replication_failure | no | yes | 4 |
+| saha-pair1 | zero_shot | methodological_disagreement | contradictory_results | no | yes | 3 |
+| saha-pair2 | zero_shot | methodological_disagreement | replication_failure | no | yes | 3 |
 | saha-pair3 | zero_shot | definition_scope_mismatch | contradictory_results | no | yes | 3 |
-| saha-pair1 | structured_fewshot | effect_size_disagreement | effect_size_disagreement | yes | yes | 3 |
-| saha-pair2 | structured_fewshot | contradictory_results | contradictory_results | yes | yes | 4 |
+| saha-pair1 | structured_fewshot | methodological_disagreement | effect_size_disagreement | no | yes | 2 |
+| saha-pair2 | structured_fewshot | methodological_disagreement | contradictory_results | no | yes | 4 |
 | saha-pair3 | structured_fewshot | definition_scope_mismatch | definition_scope_mismatch | yes | yes | 4 |
+
+- **structured_fewshot**: type 1/3, claim 3/3, mean explanation 3.33
+- **zero_shot**: type 0/3, claim 3/3, mean explanation 3.00
