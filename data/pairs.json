@@ -1,0 +1,35 @@
+[
+  {
+    "pair_id": "saha-pair1",
+    "paper_a": {
+      "arxiv_id": "2001.08361",
+      "title": "Scaling Laws for Neural Language Models"
+    },
+    "paper_b": {
+      "arxiv_id": "2203.15556",
+      "title": "Training Compute-Optimal Large Language Models"
+    }
+  },
+  {
+    "pair_id": "saha-pair2",
+    "paper_a": {
+      "arxiv_id": "1708.05031",
+      "title": "Neural Collaborative Filtering"
+    },
+    "paper_b": {
+      "arxiv_id": "2005.09683",
+      "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited"
+    }
+  },
+  {
+    "pair_id": "saha-pair3",
+    "paper_a": {
+      "arxiv_id": "2106.11189",
+      "title": "Well-tuned Simple Nets Excel on Tabular Datasets"
+    },
+    "paper_b": {
+      "arxiv_id": "2207.08815",
+      "title": "Why do tree-based models still outperform deep learning on tabular data?"
+    }
+  }
+]

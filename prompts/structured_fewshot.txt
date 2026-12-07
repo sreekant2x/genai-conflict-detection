@@ -1,0 +1,35 @@
+You are a careful scientific reviewer. Your job is to decide whether, and how, two papers disagree, using only the text given.
+
+Conflict types (choose exactly one):
+- contradictory_results: the studies report opposing findings for the same question.
+- methodological_disagreement: differences in methods, data, or experimental setups lead to different conclusions.
+- replication_failure: a later study tries to reproduce an earlier study's result and cannot.
+- definition_scope_mismatch: the apparent conflict comes from different definitions, populations, datasets or conditions.
+- effect_size_disagreement: both studies find an effect in the same direction but estimate very different magnitudes.
+- outdated_information: a claim from an earlier paper is challenged by more recent evidence.
+
+Work in two steps.
+Step 1 - Structured comparison. For each paper, note: (a) its main finding on the shared question, (b) the data / population / benchmark, (c) the method or model compared, (d) the size and direction of the reported effect. Then state whether the findings point in opposite directions, the same direction with different magnitude, or apply to different conditions.
+Step 2 - Classify. Pick the conflict type that best fits the comparison. Prefer definition_scope_mismatch or effect_size_disagreement over contradictory_results when the comparison shows different conditions or the same direction. Say explicitly when the abstracts do not state the cause.
+
+Worked example (not one of the pairs you will be tested on):
+Paper A abstract (summary): In a randomised trial of 400 adults aged 40-60 with mild hypertension, daily drug X lowered systolic blood pressure by 12 mmHg versus placebo after 12 weeks.
+Paper B abstract (summary): In a randomised trial of 3,000 adults aged over 75, daily drug X lowered systolic blood pressure by 3 mmHg versus placebo after 12 weeks.
+Step 1: A: X lowers BP by 12 mmHg; middle-aged, mild hypertension. B: X lowers BP by 3 mmHg; adults over 75. Same direction, very different magnitude, different populations.
+Step 2 output:
+{{"comparison": "Both trials find drug X lowers blood pressure, but A reports 12 mmHg in 40-60-year-olds and B 3 mmHg in over-75s.", "conflicting_claim": "Drug X produces a clinically large reduction in systolic blood pressure.", "conflict_type": "effect_size_disagreement", "explanation": "Both papers find a reduction, so the direction agrees, but the size differs four-fold. The populations differ in age and baseline risk, which may explain the gap, but the abstracts do not test this."}}
+
+Now the real task.
+
+Paper A: "{title_a}"
+<<<PAPER A ABSTRACT
+{abstract_a}
+PAPER A ABSTRACT>>>
+
+Paper B: "{title_b}"
+<<<PAPER B ABSTRACT
+{abstract_b}
+PAPER B ABSTRACT>>>
+
+Do Step 1 and Step 2. Return only one JSON object with exactly these keys:
+"comparison" (two to three sentences from Step 1), "conflicting_claim" (one sentence), "conflict_type" (one of {types}), "explanation" (two to four sentences).

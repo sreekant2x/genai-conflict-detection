@@ -1,0 +1,10 @@
+{
+  "pair_id": "saha-pair1",
+  "strategy": "structured_fewshot",
+  "backend": "replay",
+  "comparison": "Both papers study how to allocate a fixed compute budget between model size and training data and both say model size should increase with compute. Paper A recommends very large models on modest data, whereas Paper B finds parameters and tokens should grow in equal proportion, tested with Chinchilla.",
+  "conflicting_claim": "The compute-optimal allocation puts most additional compute into model size rather than training data.",
+  "conflict_type": "effect_size_disagreement",
+  "explanation": "The papers agree on the direction (bigger compute budgets need bigger models) but disagree on the magnitude of the trade-off: Paper A favours much faster growth of parameters than data, Paper B equal growth. Paper B's Chinchilla result supports its allocation empirically. The abstracts do not state why the fitted allocations differ; Paper B only notes that the field scaled models while keeping data constant, and Paper B's model range (up to 16B) may differ from Paper A's.",
+  "conflict_type_valid": true
+}

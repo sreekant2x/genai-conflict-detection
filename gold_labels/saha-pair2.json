@@ -1,0 +1,21 @@
+{
+  "pair_id": "saha-pair2",
+  "domain": "computer science (recommender systems)",
+  "paper_a": {
+    "title": "Neural Collaborative Filtering",
+    "authors": "Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua",
+    "year": 2017,
+    "doi_or_url": "https://doi.org/10.1145/3038912.3052569"
+  },
+  "paper_b": {
+    "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+    "authors": "Steffen Rendle, Walid Krichene, Li Zhang, John Anderson",
+    "year": 2020,
+    "doi_or_url": "https://doi.org/10.1145/3383313.3412488"
+  },
+  "conflicting_claim": "Replacing the dot product of matrix factorization with an MLP-learned user-item interaction function (MLP / NeuMF) improves top-10 item recommendation on MovieLens-1M and Pinterest.",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Section 4.2 (RQ1), Figure 4: NeuMF has the best HR@10 and NDCG@10 on both datasets, with an average relative improvement of 4.5% over eALS and 4.9% over BPR (paired t-tests, p < 0.01); GMF and MLP also beat the MF baselines. Section 4.1: MF baselines BPR/eALS tuned only over learning rate; NCF predictive factors in {8,16,32,64}. Section 4.4 (RQ3): deeper MLP layers improve performance.",
+  "evidence_b": "Section 3.1–3.3, Figure 2: on the same datasets, splits and evaluation code, a dot-product MF trained with the same log loss and negative sampling 'substantially outperforms MLP on all datasets, evaluation metrics and embedding dimensions'; NeuMF is only competitive for pretrained NeuMF, Movielens HR, d=192. Section 3.4, Table 1: MF HR@10 0.7294 vs NeuMF 0.7093 (Movielens), 0.8895 vs 0.8777 (Pinterest). Appendix A.2: MF tuned for learning rate, negatives, L2 regularisation and epochs on a held-out split; Appendix A.3: results compared at equal embedding dimension (NCF 'predictive factor' recast ×2 for MLP, ×3 for NeuMF). Section 4: an MLP needs many parameters and data to approximate a dot product.",
+  "explanation": "The two papers reach opposite conclusions on the same benchmark: He et al. find the MLP-learned similarity beats dot-product MF, Rendle et al. find a properly tuned dot product beats both MLP and NeuMF. Rendle et al. reuse the NCF numbers rather than failing to reproduce them, so this is a contradiction of the conclusion, not a replication failure of the reported scores. The likely causes are an under-tuned MF baseline (no regularisation search, different loss), comparing models at 'predictive factors' instead of equal embedding dimension, and the difficulty of an MLP learning a dot product."
+}

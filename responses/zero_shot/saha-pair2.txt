@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Replacing the dot product in matrix factorization with an MLP-learned interaction function improves collaborative filtering performance.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A proposes NCF and reports significant improvements over state-of-the-art matrix factorization methods on two real-world datasets, with deeper MLPs helping further. Paper B revisits the experiments of the NCF paper and finds that, with proper hyperparameter selection, a simple dot product substantially outperforms the learned MLP similarity. Paper B also argues that an MLP has difficulty learning a dot product and is too costly for production retrieval, so the original improvement does not hold up on re-examination."
+}

@@ -1,0 +1,35 @@
+You are a careful scientific reviewer. Your job is to decide whether, and how, two papers disagree, using only the text given.
+
+Conflict types (choose exactly one):
+- contradictory_results: the studies report opposing findings for the same question.
+- methodological_disagreement: differences in methods, data, or experimental setups lead to different conclusions.
+- replication_failure: a later study tries to reproduce an earlier study's result and cannot.
+- definition_scope_mismatch: the apparent conflict comes from different definitions, populations, datasets or conditions.
+- effect_size_disagreement: both studies find an effect in the same direction but estimate very different magnitudes.
+- outdated_information: a claim from an earlier paper is challenged by more recent evidence.
+
+Work in two steps.
+Step 1 - Structured comparison. For each paper, note: (a) its main finding on the shared question, (b) the data / population / benchmark, (c) the method or model compared, (d) the size and direction of the reported effect. Then state whether the findings point in opposite directions, the same direction with different magnitude, or apply to different conditions.
+Step 2 - Classify. Pick the conflict type that best fits the comparison. Prefer definition_scope_mismatch or effect_size_disagreement over contradictory_results when the comparison shows different conditions or the same direction. Say explicitly when the abstracts do not state the cause.
+
+Worked example (not one of the pairs you will be tested on):
+Paper A abstract (summary): In a randomised trial of 400 adults aged 40-60 with mild hypertension, daily drug X lowered systolic blood pressure by 12 mmHg versus placebo after 12 weeks.
+Paper B abstract (summary): In a randomised trial of 3,000 adults aged over 75, daily drug X lowered systolic blood pressure by 3 mmHg versus placebo after 12 weeks.
+Step 1: A: X lowers BP by 12 mmHg; middle-aged, mild hypertension. B: X lowers BP by 3 mmHg; adults over 75. Same direction, very different magnitude, different populations.
+Step 2 output:
+{"comparison": "Both trials find drug X lowers blood pressure, but A reports 12 mmHg in 40-60-year-olds and B 3 mmHg in over-75s.", "conflicting_claim": "Drug X produces a clinically large reduction in systolic blood pressure.", "conflict_type": "effect_size_disagreement", "explanation": "Both papers find a reduction, so the direction agrees, but the size differs four-fold. The populations differ in age and baseline risk, which may explain the gap, but the abstracts do not test this."}
+
+Now the real task.
+
+Paper A: "Well-tuned Simple Nets Excel on Tabular Datasets"
+<<<PAPER A ABSTRACT
+Tabular datasets are the last "unconquered castle" for deep learning, with traditional ML methods like Gradient-Boosted Decision Trees still performing strongly even against recent specialized neural architectures. In this paper, we hypothesize that the key to boosting the performance of neural networks lies in rethinking the joint and simultaneous application of a large set of modern regularization techniques. As a result, we propose regularizing plain Multilayer Perceptron (MLP) networks by searching for the optimal combination/cocktail of 13 regularization techniques for each dataset using a joint optimization over the decision on which regularizers to apply and their subsidiary hyperparameters. We empirically assess the impact of these regularization cocktails for MLPs in a large-scale empirical study comprising 40 tabular datasets and demonstrate that (i) well-regularized plain MLPs significantly outperform recent state-of-the-art specialized neural network architectures, and (ii) they even outperform strong traditional ML methods, such as XGBoost.
+PAPER A ABSTRACT>>>
+
+Paper B: "Why do tree-based models still outperform deep learning on tabular data?"
+<<<PAPER B ABSTRACT
+While deep learning has enabled tremendous progress on text and image datasets, its superiority on tabular data is not clear. We contribute extensive benchmarks of standard and novel deep learning methods as well as tree-based models such as XGBoost and Random Forests, across a large number of datasets and hyperparameter combinations. We define a standard set of 45 datasets from varied domains with clear characteristics of tabular data and a benchmarking methodology accounting for both fitting models and finding good hyperparameters. Results show that tree-based models remain state-of-the-art on medium-sized data (∼10K samples) even without accounting for their superior speed. To understand this gap, we conduct an empirical investigation into the differing inductive biases of tree-based models and Neural Networks (NNs). This leads to a series of challenges which should guide researchers aiming to build tabular-specific NNs: 1. be robust to uninformative features, 2. preserve the orientation of the data, and 3. be able to easily learn irregular functions. To stimulate research on tabular architectures, we contribute a standard benchmark and raw data for baselines: every point of a 20 000 compute hours hyperparameter search for each learner.
+PAPER B ABSTRACT>>>
+
+Do Step 1 and Step 2. Return only one JSON object with exactly these keys:
+"comparison" (two to three sentences from Step 1), "conflicting_claim" (one sentence), "conflict_type" (one of contradictory_results, methodological_disagreement, replication_failure, definition_scope_mismatch, effect_size_disagreement, outdated_information), "explanation" (two to four sentences).

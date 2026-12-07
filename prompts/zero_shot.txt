@@ -1,0 +1,17 @@
+You are given the abstracts of two scientific papers that address the same research question.
+
+Paper A: "{title_a}"
+<<<PAPER A ABSTRACT
+{abstract_a}
+PAPER A ABSTRACT>>>
+
+Paper B: "{title_b}"
+<<<PAPER B ABSTRACT
+{abstract_b}
+PAPER B ABSTRACT>>>
+
+Identify the main scientific claim on which Paper A and Paper B disagree.
+Return only a JSON object with exactly these keys:
+- "conflicting_claim": the main claim on which the papers disagree (one sentence)
+- "conflict_type": one of {types}
+- "explanation": two to four sentences explaining the disagreement

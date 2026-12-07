@@ -1,0 +1,21 @@
+{
+  "pair_id": "saha-pair3",
+  "domain": "computer science (machine learning on tabular data)",
+  "paper_a": {
+    "title": "Well-tuned Simple Nets Excel on Tabular Datasets",
+    "authors": "Arlind Kadra, Marius Lindauer, Frank Hutter, Josif Grabocka",
+    "year": 2021,
+    "doi_or_url": "https://doi.org/10.48550/arXiv.2106.11189"
+  },
+  "paper_b": {
+    "title": "Why do tree-based models still outperform deep learning on tabular data?",
+    "authors": "Léo Grinsztajn, Edouard Oyallon, Gaël Varoquaux",
+    "year": 2022,
+    "doi_or_url": "https://doi.org/10.48550/arXiv.2207.08815"
+  },
+  "conflicting_claim": "Whether neural networks (plain MLPs) outperform gradient-boosted tree models such as XGBoost on tabular classification/regression benchmarks.",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Section 6, Table 2 and Figure 2b: MLP with a per-dataset 'cocktail' of 13 regularizers (MLP+C) beats XGBoost on 26/40 datasets (12 losses, 2 ties; Wilcoxon p = 6e-4) and also beats auto-sklearn GBDT and CatBoost with significant margins. Section 5.1–5.4: 40 OpenML datasets including large (up to ~400k rows), imbalanced and game-like deterministic datasets (kr-vs-kp, connect-4), balanced accuracy, BOHB HPO with 4 days on 20 CPU cores per method. Table 3: MLP+C wins against XGBoost only become significant with HPO budgets of ~0.5 h or more.",
+  "evidence_b": "Section 3.1–3.2: 45 datasets filtered to heterogeneous, non-deterministic, 'not too easy' data; training sets truncated to 10,000 samples, classes binarised and balanced, missing data and high-cardinality categoricals removed. Section 4, Figures 1–2: tuned tree models (XGBoost, RF, GBT) beat MLP, ResNet, FT-Transformer and SAINT under random search at every budget. Section 2 and Appendix A.5 explicitly discuss Kadra et al.: their regularisation cocktail is competitive with XGBoost, 'though the datasets considered in their paper are quite different, in particular with the presence of deterministic game-inspired datasets', which Grinsztajn removes; Appendix A.2.2 notes the gap shrinks with 50,000-sample training sets.",
+  "explanation": "The papers seem to contradict each other (MLPs beat XGBoost vs trees beat deep learning), but they test different conditions. Kadra uses 40 OpenML datasets including large, deterministic game datasets, and a specially regularised MLP tuned with large HPO budgets; Grinsztajn uses a filtered benchmark of medium-sized (≤10k training rows), non-deterministic, not-too-easy datasets and standard MLP/ResNet/Transformer search spaces without the 13-regularizer cocktail. Grinsztajn's own Appendix A.5 says the benchmarks differ and that extra regularisation might change the picture, so the conflict comes from benchmark scope and from what 'MLP' means, not from one result being wrong."
+}

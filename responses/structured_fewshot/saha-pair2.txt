@@ -1,0 +1,7 @@
+Step 1 - Structured comparison
+Paper A: (a) an MLP-learned user-item interaction function (NCF) significantly improves over state-of-the-art methods, and deeper networks help; (b) two real-world implicit-feedback datasets; (c) NCF/MLP versus matrix factorization with an inner product; (d) significant improvement for NCF.
+Paper B: (a) with proper hyperparameter selection a simple dot product substantially outperforms the learned MLP similarity; (b) the same experiments as the NCF paper (revisited); (c) dot product (matrix factorization) versus MLP similarity; (d) substantial improvement for the dot product.
+The findings point in opposite directions on the same benchmark.
+
+Step 2
+{"comparison": "Paper A finds that an MLP-learned interaction function beats inner-product matrix factorization on two datasets. Paper B reruns the NCF experiments and finds the opposite: a properly tuned dot product substantially beats the MLP.", "conflicting_claim": "An MLP-learned similarity outperforms the dot product (matrix factorization) for collaborative filtering.", "conflict_type": "contradictory_results", "explanation": "On the same experimental setup, Paper A reports that the MLP-based NCF beats matrix factorization while Paper B reports that the dot product beats the MLP, so the findings are opposite. Paper B attributes the difference to hyperparameter selection of the dot-product baseline and adds that an MLP struggles to learn a dot product. The abstracts do not say which hyperparameters or settings were different."}

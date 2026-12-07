@@ -1,0 +1,10 @@
+{
+  "pair_id": "saha-pair2",
+  "strategy": "structured_fewshot",
+  "backend": "replay",
+  "comparison": "Paper A finds that an MLP-learned interaction function beats inner-product matrix factorization on two datasets. Paper B reruns the NCF experiments and finds the opposite: a properly tuned dot product substantially beats the MLP.",
+  "conflicting_claim": "An MLP-learned similarity outperforms the dot product (matrix factorization) for collaborative filtering.",
+  "conflict_type": "contradictory_results",
+  "explanation": "On the same experimental setup, Paper A reports that the MLP-based NCF beats matrix factorization while Paper B reports that the dot product beats the MLP, so the findings are opposite. Paper B attributes the difference to hyperparameter selection of the dot-product baseline and adds that an MLP struggles to learn a dot product. The abstracts do not say which hyperparameters or settings were different.",
+  "conflict_type_valid": true
+}

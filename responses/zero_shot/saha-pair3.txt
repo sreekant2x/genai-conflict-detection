@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Well-tuned neural networks (MLPs) outperform gradient-boosted decision trees such as XGBoost on tabular data.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A reports that plain MLPs regularized with a per-dataset cocktail of 13 regularization techniques significantly outperform XGBoost across 40 tabular datasets. Paper B benchmarks deep learning and tree-based models on 45 datasets and finds that tree-based models remain state-of-the-art on medium-sized data of about 10K samples. The papers therefore reach opposite conclusions about whether deep learning beats trees on tabular data, possibly because Paper B does not use Paper A's regularization cocktail and focuses on medium-sized datasets."
+}

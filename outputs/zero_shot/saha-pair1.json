@@ -1,0 +1,9 @@
+{
+  "pair_id": "saha-pair1",
+  "strategy": "zero_shot",
+  "backend": "replay",
+  "conflicting_claim": "Under a fixed compute budget, compute-optimal training should use very large models trained on a relatively modest amount of data (Paper A) versus scaling model size and training tokens equally (Paper B).",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A concludes that larger models are more sample-efficient, so the optimal use of compute is to train very large models on comparatively little data and stop before convergence. Paper B, training over 400 models, finds that parameters and tokens should be doubled together, and that current large models are undertrained because the field scaled models while keeping data constant. Chinchilla (70B, 4x more data) outperforming Gopher (280B) at the same compute is presented as direct evidence against the large-model, small-data recommendation.",
+  "conflict_type_valid": true
+}

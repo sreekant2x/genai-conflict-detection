@@ -1,0 +1,7 @@
+pair_id,strategy,claim_correct,explanation_score,note
+saha-pair1,zero_shot,yes,3,"Right point of disagreement (compute split between size and data), but framed as opposite findings and blames the field keeping data constant; misses the learning-rate-schedule and model-range causes."
+saha-pair2,zero_shot,yes,4,"Correct claim and mentions hyperparameter selection and MLP-learning-a-dot-product; calls it a failed replication although Rendle reuses NCF's numbers and the scores are not disputed."
+saha-pair3,zero_shot,yes,3,"Correct claim; hints at medium-sized data and missing cocktail but still treats it as a direct contradiction; no mention of dataset filtering."
+saha-pair1,structured_fewshot,yes,3,"Correct type and framing (same direction, different magnitude); says honestly that the cause is not in the abstracts, so the methodological cause is missing."
+saha-pair2,structured_fewshot,yes,4,"Correct type and claim; names tuning of the dot-product baseline; misses equal-embedding-dimension comparison and that NCF numbers were reused."
+saha-pair3,structured_fewshot,yes,4,"Correct scope explanation (different datasets, different MLP set-up, ~10K limit); misses the concrete filters (deterministic datasets removed, class balancing, truncation)."
